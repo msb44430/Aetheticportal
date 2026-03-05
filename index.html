@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Wellness Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode">
+        <i class="fas fa-moon dark-icon"></i>
+        <i class="fas fa-sun light-icon"></i>
+    </button>
+
+    <!-- Background Image Container -->
+    <div class="background-container"></div>
+
+    <div id="app">
+        <!-- Login View -->
+        <main id="login-view" class="view active">
+            <div class="glass-card login-card">
+                <div class="login-header">
+                    <h1>Wellness Portal</h1>
+                    <p>Enter your details to manage your patients' journey.</p>
+                </div>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">Username or Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" placeholder="Enter username" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="Enter password" required>
+                            <i class="fas fa-eye show-password" id="toggle-password"></i>
+                        </div>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember-me">
+                        <label for="remember-me">Remember Me</label>
+                    </div>
+                    <button type="submit" class="btn-primary">Log In <i class="fas fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </main>
+
+        <!-- Dashboard View -->
+        <main id="dashboard-view" class="view hidden">
+            <div class="dashboard-container">
+                <header class="dashboard-header glass-header">
+                    <div class="header-content">
+                        <h2>Dashboard</h2>
+                        <div class="user-profile">
+                            <span class="avatar "><i class="fas fa-user-md"></i></span>
+                            <span class="username-display">Dr. Provider</span>
+                            <button id="logout-btn" class="btn-outline btn-sm"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                        </div>
+                    </div>
+                </header>
+                
+                <div class="dashboard-grid">
+                    <button class="dash-btn gradient-blue" data-module="appointment" onclick="navigateTo('appointment')">
+                        <i class="fas fa-calendar-check icon-large"></i>
+                        <span>APPOINTMENT FORM</span>
+                    </button>
+                    <button class="dash-btn gradient-green" data-module="edit-update" onclick="navigateTo('edit-update')">
+                         <i class="fas fa-edit icon-large"></i>
+                        <span>EDIT UPDATE FORMS DATA</span>
+                    </button>
+                    <button class="dash-btn gradient-orange" data-module="order" onclick="navigateTo('order')">
+                         <i class="fas fa-shopping-cart icon-large"></i>
+                        <span>ORDER FORM</span>
+                    </button>
+                    <button class="dash-btn gradient-teal" data-module="patient" onclick="navigateTo('patient')">
+                        <i class="fas fa-user-injured icon-large"></i>
+                        <span>PATIENT FORM</span>
+                    </button>
+                    <button class="dash-btn gradient-purple" data-module="medicine" onclick="navigateTo('medicine')">
+                        <i class="fas fa-pills icon-large"></i>
+                        <span>MEDICINE SERIAL NUMBER</span>
+                    </button>
+                    <button class="dash-btn gradient-magenta" data-module="reports" onclick="navigateTo('reports')">
+                        <i class="fas fa-chart-bar icon-large"></i>
+                        <span>SERIAL REPORTS</span>
+                    </button>
+                    <button class="dash-btn" data-module="user-management" onclick="navigateTo('user-management')" style="background: linear-gradient(135deg, #2c3e50, #000000); display: none;">
+                        <i class="fas fa-users-cog icon-large"></i>
+                        <span>USER MANAGEMENT</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
